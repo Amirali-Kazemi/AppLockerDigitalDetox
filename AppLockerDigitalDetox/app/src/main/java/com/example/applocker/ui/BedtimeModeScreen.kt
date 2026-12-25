@@ -3,7 +3,7 @@ package com.example.applocker.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,7 +26,7 @@ fun BedtimeModeScreen(
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Column {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -41,7 +41,10 @@ fun BedtimeModeScreen(
                     Button(
                         onClick = onBack,
                         shape = RoundedCornerShape(50),
-                        colors = ButtonDefaults.buttonColors(containerColor = Moss, contentColor = Bone)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Moss,
+                            contentColor = Bone
+                        )
                     ) {
                         Text(text = "بازگشت")
                     }
@@ -83,10 +86,17 @@ fun BedtimeModeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text(text = "وضعیت حالت خواب", color = Bone, fontSize = 16.sp)
+                        Text(
+                            text = "وضعیت حالت خواب",
+                            color = Bone,
+                            fontSize = 16.sp
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
-                        val statusText = if (isBedtimeActive) "فعال و محافظت‌شده" else "غیرفعال"
-                        Text(text = statusText, color = Lilac, fontSize = 12.sp)
+                        Text(
+                            text = if (isBedtimeActive) "فعال و محافظت‌شده" else "غیرفعال",
+                            color = Lilac,
+                            fontSize = 12.sp
+                        )
                     }
                     Switch(
                         checked = isBedtimeActive,
