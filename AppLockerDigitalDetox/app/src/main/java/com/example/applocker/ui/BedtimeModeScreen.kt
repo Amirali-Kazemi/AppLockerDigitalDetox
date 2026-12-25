@@ -1,6 +1,5 @@
 package com.example.applocker.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -27,7 +26,6 @@ fun BedtimeModeScreen(
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // هدر بالا
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -51,7 +49,6 @@ fun BedtimeModeScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // کارت وضعیت حالت خواب (Moss)
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = Moss,
@@ -73,7 +70,6 @@ fun BedtimeModeScreen(
                 }
             }
 
-            // دکمه فعال‌سازی / غیرفعال‌سازی (Chartreuse)
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = Moss,
@@ -88,7 +84,9 @@ fun BedtimeModeScreen(
                 ) {
                     Column {
                         Text(text = "وضعیت حالت خواب", color = Bone, fontSize = 16.sp)
-                        Text(text = if (isBedtimeActive) "فعال و محافظت‌شده" : "غیرفعال", color = Lilac, fontSize = 12.sp)
+                        Spacer(modifier = Modifier.height(4.dp))
+                        val statusText = if (isBedtimeActive) "فعال و محافظت‌شده" else "غیرفعال"
+                        Text(text = statusText, color = Lilac, fontSize = 12.sp)
                     }
                     Switch(
                         checked = isBedtimeActive,

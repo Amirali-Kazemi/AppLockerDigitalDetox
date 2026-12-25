@@ -3,7 +3,6 @@ package com.example.applocker.ui
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -31,7 +30,6 @@ class LockScreenActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        // کارت اصلی اطلاع‌رسانی (Moss) با گوشه 20dp و بدون سایه
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(20.dp),
@@ -70,7 +68,6 @@ class LockScreenActivity : ComponentActivity() {
 
                                 Spacer(modifier = Modifier.height(24.dp))
 
-                                // دکمه بازگشت به خانه (کپسولی کامل با رنگ Chartreuse)
                                 Button(
                                     onClick = { finishAffinity() },
                                     modifier = Modifier
