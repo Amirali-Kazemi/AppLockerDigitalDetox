@@ -23,81 +23,71 @@ fun BedtimeModeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+                .padding(20.dp)
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "حالت خواب (Bedtime Mode)",
-                        color = Bone,
-                        fontSize = 20.sp,
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                    Button(
-                        onClick = onBack,
-                        shape = RoundedCornerShape(50),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Moss,
-                            contentColor = Bone
-                        )
-                    ) {
-                        Text(text = "بازگشت")
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = Moss,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
-                        Text(
-                            text = "استراحت شبانه ذهن",
-                            color = Lilac,
-                            fontSize = 14.sp
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "با فعال کردن این حالت، از ساعت ۱۱ شب تا ۷ صبح تمام برنامه‌های حواس‌پرت‌کن به صورت خودکار قفل می‌شوند تا خواب باکیفیتی داشته باشید.",
-                            color = Bone,
-                            fontSize = 14.sp
-                        )
-                    }
-                }
+            // Header Row
+            Button(
+                onClick = onBack,
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Moss,
+                    contentColor = Bone
+                ),
+                modifier = Modifier.align(Alignment.End)
+            ) {
+                Text(text = "بازگشت")
             }
 
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "حالت خواب (Bedtime Mode)",
+                color = Bone,
+                fontSize = 22.sp
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = Moss,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(
-                            text = "وضعیت حالت خواب",
-                            color = Bone,
-                            fontSize = 16.sp
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = if (isBedtimeActive) "فعال و محافظت‌شده" else "غیرفعال",
-                            color = Lilac,
-                            fontSize = 12.sp
-                        )
-                    }
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "استراحت شبانه ذهن",
+                        color = Lilac,
+                        fontSize = 14.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "با فعال کردن این حالت، از ساعت ۱۱ شب تا ۷ صبح تمام برنامه‌های حواس‌پرت‌کن به صورت خودکار قفل می‌شوند تا خواب باکیفیتی داشته باشید.",
+                        color = Bone,
+                        fontSize = 14.sp
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = Moss,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "وضعیت حالت خواب",
+                        color = Bone,
+                        fontSize = 16.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = if (isBedtimeActive) "فعال و محافظت‌شده" else "غیرفعال",
+                        color = Lilac,
+                        fontSize = 12.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
                     Switch(
                         checked = isBedtimeActive,
                         onCheckedChange = onToggleBedtime,
